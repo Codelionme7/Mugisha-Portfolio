@@ -13,9 +13,9 @@ function ServicesPage() {
           A backend that stays up
         </h1>
         <p className="mt-3 text-base leading-normal text-muted">
-          For early-stage founders. Three ways to work together. The price is fixed before any
-          work starts, and quoted on the free call — I don’t publish a number I haven’t agreed
-          with you.
+          For early-stage founders. Prices are in USD and fixed before the work starts. They sit at
+          the top of current Kenya freelance rates for backend work, and under typical US and EU
+          fixed-price audits and sprints.
         </p>
       </header>
 
@@ -31,6 +31,8 @@ function ServicesPage() {
 
       <a
         href={profile.booking}
+        target="_blank"
+        rel="noreferrer"
         className="mt-8 flex min-h-12 items-center justify-center rounded-lg bg-accent px-4 text-center text-sm font-medium text-accent-fg"
       >
         Book a free 20-minute backend review

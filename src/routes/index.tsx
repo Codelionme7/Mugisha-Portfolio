@@ -43,6 +43,8 @@ function Home() {
 
         <a
           href={profile.booking}
+          target="_blank"
+          rel="noreferrer"
           className="reveal reveal-5 mt-8 flex min-h-14 w-full items-center justify-center rounded-lg bg-accent px-4 text-center text-sm font-medium text-accent-fg"
         >
           Book a free 20-minute backend review

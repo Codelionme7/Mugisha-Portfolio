@@ -12,8 +12,7 @@ export const profile = {
   github: "https://github.com/Codelionme7",
   linkedin: "https://ke.linkedin.com/in/mugisha-lionel",
   email: "mugishalionel02@gmail.com",
-  booking:
-    "mailto:mugishalionel02@gmail.com?subject=Free%2020-minute%20backend%20review",
+  booking: "https://calendly.com/mugishalionele",
   avatar: "/images/avatar.jpg",
   avatarAlt: "Portrait of Mugisha Lionel",
 } as const;
@@ -151,17 +150,17 @@ export const projects: Project[] = [
 export const services = [
   {
     name: "Health Check",
-    price: "Fixed price, quoted on the call",
+    price: "From $400",
     body: "I read the API, the schema, and how you deploy. You get a short memo of what breaks when real users arrive, and the order to fix it.",
   },
   {
     name: "MVP Sprint",
-    price: "Fixed price, quoted on the call",
+    price: "From $1,800",
     body: "I build the first backend the product can run on: the API, the database, and a deploy you can repeat.",
   },
   {
     name: "Monthly Care",
-    price: "Monthly fee, quoted on the call",
+    price: "From $350 / month",
     body: "After launch I keep it up. Small fixes, deploys, and a monthly look at what is failing.",
   },
 ] as const;
