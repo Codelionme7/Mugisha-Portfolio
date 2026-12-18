@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Cpu, FileText, Layers, Mail, PenLine } from "lucide-react";
+import { ArrowUpRight, Briefcase, Cpu, FileText, Layers, Mail, PenLine } from "lucide-react";
 import type { FeaturedLink } from "@/lib/profile";
 import { cn } from "@/lib/utils";
 
@@ -9,9 +9,10 @@ const icons = {
   resume: FileText,
   mail: Mail,
   code: Cpu,
+  services: Briefcase,
 };
 
-type InternalPath = "/work" | "/notes" | "/resume";
+type InternalPath = "/work" | "/notes" | "/resume" | "/services";
 
 export function LinkButton({ link }: { link: FeaturedLink }) {
   const Icon = icons[link.icon];

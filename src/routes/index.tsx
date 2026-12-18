@@ -26,6 +26,7 @@ function Home() {
           {profile.name}
         </h1>
         <p className="reveal reveal-2 mt-1 text-sm font-medium text-muted">{profile.role}</p>
+        <p className="reveal reveal-3 mt-3 max-w-sm text-base leading-snug text-ink">{profile.audience}</p>
         <p className="reveal reveal-2 mt-2 inline-flex items-center justify-center gap-1 text-sm text-faint">
           <MapPin className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
           {profile.location}
@@ -38,6 +39,14 @@ function Home() {
         <p className="reveal reveal-4 mt-5 rounded-full bg-surface px-3 py-1.5 text-xs font-medium tracking-wide text-accent elevated">
           {profile.status}
         </p>
+        <p className="reveal reveal-4 mt-3 max-w-sm text-sm leading-normal text-muted">{profile.statusNote}</p>
+
+        <a
+          href={profile.booking}
+          className="reveal reveal-5 mt-8 flex min-h-14 w-full items-center justify-center rounded-lg bg-accent px-4 text-center text-sm font-medium text-accent-fg"
+        >
+          Book a free 20-minute backend review
+        </a>
 
         <nav aria-label="Featured links" className="link-stack mt-8 flex w-full flex-col gap-3">
           {featuredLinks.map((link) => (

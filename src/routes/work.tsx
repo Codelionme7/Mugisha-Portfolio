@@ -12,10 +12,10 @@ function WorkPage() {
       <header className="reveal reveal-1 mb-8">
         <p className="text-xs font-medium tracking-wide text-accent uppercase">Selected work</p>
         <h1 className="font-display mt-2 text-3xl leading-tight font-medium tracking-tight text-ink">
-          Systems, not demos
+          What the code proves
         </h1>
         <p className="mt-3 text-base leading-normal text-muted">
-          Backends, evaluation pipelines, and product previews. The source is on GitHub.
+          Reliability work first. The rest is interesting, and labeled as what it is.
         </p>
       </header>
 

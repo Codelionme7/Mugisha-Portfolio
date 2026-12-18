@@ -4,9 +4,16 @@ export const profile = {
   role: "Backend & AI Systems Engineer",
   location: "Nairobi, Kenya",
   bio: "I turn fragile AI prototypes into production systems. Python, Django, and the pipelines that keep models running without taking the server down.",
+  audience:
+    "I help early-stage founders get a backend that stays up when real users arrive.",
   status: "GCI World 2026 · University of Tokyo",
+  statusNote:
+    "A remote apprenticeship in Global Consumer Intelligence — a data placement at the University of Tokyo, not a degree.",
   github: "https://github.com/Codelionme7",
   linkedin: "https://ke.linkedin.com/in/mugisha-lionel",
+  email: "mugishalionel02@gmail.com",
+  booking:
+    "mailto:mugishalionel02@gmail.com?subject=Free%2020-minute%20backend%20review",
   avatar: "/images/avatar.jpg",
   avatarAlt: "Portrait of Mugisha Lionel",
 } as const;
@@ -15,48 +22,55 @@ export type FeaturedLink = {
   title: string;
   subtitle: string;
   href: string;
-  icon: "work" | "note" | "resume" | "mail" | "code";
+  icon: "work" | "note" | "resume" | "mail" | "code" | "services";
   external?: boolean;
 };
 
 export const featuredLinks: FeaturedLink[] = [
   {
-    title: "AFMAS",
-    subtitle: "Sovereign safety scores for African LLMs",
-    href: "https://github.com/Codelionme7/AFMAS",
-    icon: "code",
-    external: true,
+    title: "Services",
+    subtitle: "Health Check, MVP Sprint, Monthly Care",
+    href: "/services",
+    icon: "services",
   },
   {
     title: "EchoVault AI",
-    subtitle: "Audio-first capture, storage, and transcription",
+    subtitle: "Dockerized NestJS API, Postgres, tests, and CI",
     href: "https://github.com/Codelionme7/EchoVault-Ai",
     icon: "code",
     external: true,
   },
   {
     title: "StudySquad",
-    subtitle: "Django matchmaking API for study groups",
+    subtitle: "Django REST API with token auth and OpenAPI",
     href: "https://github.com/Codelionme7/StudySquad",
     icon: "code",
     external: true,
   },
   {
+    title: "SafeZone",
+    subtitle: "Live product preview, not the production API",
+    href: "https://safezone-amber-one.vercel.app/",
+    icon: "work",
+    external: true,
+  },
+  {
+    title: "AFMAS",
+    subtitle: "Rerunnable Python scoring pipeline",
+    href: "https://github.com/Codelionme7/AFMAS",
+    icon: "code",
+    external: true,
+  },
+  {
     title: "ShadowForge",
-    subtitle: "Macro shock tests for personal and SME finances",
+    subtitle: "A financial-shock model, not a deployed API",
     href: "https://github.com/Codelionme7/ShadowForge",
     icon: "code",
     external: true,
   },
   {
-    title: "Selected work",
-    subtitle: "SafeZone and the rest of the stack",
-    href: "/work",
-    icon: "work",
-  },
-  {
     title: "Resume",
-    subtitle: "ALX, GCI, and the systems I ship",
+    subtitle: "ALX, the Tokyo apprenticeship, and shipped work",
     href: "/resume",
     icon: "resume",
   },
@@ -87,52 +101,70 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: "afmas",
-    title: "AFMAS",
-    year: "2026",
-    lede: "An open evaluation engine that scores LLMs for African languages and governance norms.",
-    body: "African Model Assessment System turns model outputs into a Sovereign Safety Score: linguistic fit, governance alignment, and auditability, then a green, yellow, or red call. The Python pipelines ingest, score, and compare runs so the result is the same every time you replay the demo.",
-    meta: "Python · evaluation · data pipelines",
-    href: "https://github.com/Codelionme7/AFMAS",
-  },
-  {
     id: "echovault",
     title: "EchoVault AI",
     year: "2026",
-    lede: "A containerized backend for an audio-first capture, storage, and transcription platform.",
-    body: "Recording has to survive a crash before a transcript is worth anything. EchoVault keeps chunked audio locally, retries uploads, and stores it encrypted. The service side is NestJS with PostgreSQL, Redis, Docker, and GitHub Actions, with transcription and summaries as a layer on top of the capture.",
-    meta: "TypeScript · Docker · PostgreSQL · CI",
+    lede: "Proves a service can be booted, tested, and built the same way twice.",
+    body: "NestJS API with a Dockerfile and a compose file that runs Postgres 16, Redis, and the API. Unit tests cover storage, crypto helpers, export, and the audio engine, including crash recovery. GitHub Actions typechecks, runs those tests, and builds the backend image. CI itself does not start Postgres.",
+    meta: "NestJS · Docker · Postgres · tests · CI",
     href: "https://github.com/Codelionme7/EchoVault-Ai",
   },
   {
     id: "studysquad",
     title: "StudySquad",
     year: "2025–26",
-    lede: "A matchmaking API that groups students by shared courses and overlapping free time.",
-    body: "Built for the ALX capstone. Django and Django REST Framework handle auth, courses, and schedules. PostgreSQL holds the cohort data, and a matchmaker proposes study groups from overlapping availability instead of a manual spreadsheet.",
-    meta: "Django · DRF · PostgreSQL",
+    lede: "Proves a Django REST API with a real domain model, not a reliability pipeline.",
+    body: "Matchmaking for students who share courses and free time. Django REST Framework, token auth, serializers, and OpenAPI docs via drf-spectacular. The database checked into settings is SQLite, with a comment that PostgreSQL can be swapped in later. The repo has no test suite, Dockerfile, or GitHub Actions workflow.",
+    meta: "Django · REST · token auth · OpenAPI",
     href: "https://github.com/Codelionme7/StudySquad",
-  },
-  {
-    id: "shadowforge",
-    title: "ShadowForge",
-    year: "2026",
-    lede: "Stress tests for personal and SME finances against African macroeconomic shocks.",
-    body: "Vectorized Monte Carlo runs and a reverse solver ask how a balance sheet fails under a calibrated shock, then brief the result. Python, MIT licensed, built so the scenario can be replayed instead of narrated.",
-    meta: "Python · simulation · MIT",
-    href: "https://github.com/Codelionme7/ShadowForge",
   },
   {
     id: "safezone",
     title: "SafeZone",
     year: "2026",
-    lede: "A community alert preview for finding missing children faster.",
-    body: "The public MVP walks through the flow: register a child, raise an alert, assign a search, submit a sighting, and resolve it. The live preview is deployed so the product can be tried before a production backend is in the path.",
-    meta: "Next.js · TypeScript · live preview",
+    lede: "Proves the product flow in a browser. It does not prove a production backend.",
+    body: "A deployed Next.js preview: register a child, raise an alert, assign a search, submit a sighting, and resolve it. Matching in this build is a client-side demo.",
+    meta: "Next.js · live preview",
     href: "https://safezone-amber-one.vercel.app/",
     linkLabel: "Open the app",
   },
+  {
+    id: "afmas",
+    title: "AFMAS",
+    year: "2026",
+    lede: "Proves a scoring run can be repeated. It is not a hosted API.",
+    body: "Python pipeline for a Sovereign Safety Score on model output: linguistic fit, governance, and auditability, then green, yellow, or red. The repo has a pyproject and a demo script. It does not include Docker, a test suite, or CI.",
+    meta: "Python · evaluation pipeline",
+    href: "https://github.com/Codelionme7/AFMAS",
+  },
+  {
+    id: "shadowforge",
+    title: "ShadowForge",
+    year: "2026",
+    lede: "Proves a shock can be simulated and replayed. It is not a backend for a product.",
+    body: "Python model of how a personal or SME balance sheet fails under a calibrated African macroeconomic shock, using Monte Carlo runs. MIT licensed. Treat it as a model, not as evidence of deploys, tests, or an API a founder can call.",
+    meta: "Python · simulation",
+    href: "https://github.com/Codelionme7/ShadowForge",
+  },
 ];
+
+export const services = [
+  {
+    name: "Health Check",
+    price: "Fixed price, quoted on the call",
+    body: "I read the API, the schema, and how you deploy. You get a short memo of what breaks when real users arrive, and the order to fix it.",
+  },
+  {
+    name: "MVP Sprint",
+    price: "Fixed price, quoted on the call",
+    body: "I build the first backend the product can run on: the API, the database, and a deploy you can repeat.",
+  },
+  {
+    name: "Monthly Care",
+    price: "Monthly fee, quoted on the call",
+    body: "After launch I keep it up. Small fixes, deploys, and a monthly look at what is failing.",
+  },
+] as const;
 
 export type Note = {
   slug: string;
@@ -182,7 +214,7 @@ export const resume = {
         {
           label: "Data Science Trainee · GCI World 2026",
           detail: "Apr 2026 — present",
-          body: "The University of Tokyo, apprenticeship, remote. Selected for the Global Consumer Intelligence World 2026 program.",
+          body: "Remote apprenticeship at the University of Tokyo. GCI World 2026 means Global Consumer Intelligence: a data-science placement, not a degree.",
         },
         {
           label: "Backend Software Engineering Trainee · ALX Africa",
@@ -192,7 +224,7 @@ export const resume = {
         {
           label: "Backend Engineer · EchoVault AI",
           detail: "2026",
-          body: "Containerized backend for an audio-first platform. Database architecture, encrypted storage, and CI/CD through GitHub Actions.",
+          body: "NestJS API in Docker with Postgres and Redis, unit tests, and a GitHub Actions pipeline that typechecks, tests, and builds the image.",
         },
         {
           label: "Backend Engineer · AFMAS",
